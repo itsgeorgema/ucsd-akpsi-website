@@ -6,7 +6,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { rushInterestFormUrl, rushSeason, rushSiteUrl, rushWeekLabel } from "../utils/rush";
+import { rush } from "../utils/rush";
 import styles from "./HomeJoin.module.css";
 import { fontCombinations } from "../styles/fonts";
 
@@ -39,7 +39,7 @@ export default function HomeJoin() {
     <section ref={section} id="join" aria-labelledby="join-heading" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.intro} data-join-reveal>
-          <p className={`${styles.season} ${fontCombinations.navigation.secondary}`}><span aria-hidden="true" />{rushSeason} recruitment</p>
+          <p className={`${styles.season} ${fontCombinations.navigation.secondary}`}>{rush.status === "open" && <span aria-hidden="true" />}{rush.label}</p>
           <p className={`${styles.chapter} ${fontCombinations.navigation.secondary}`}>Alpha Kappa Psi · Nu Xi Chapter</p>
         </div>
         <div className={styles.grid}>
@@ -47,12 +47,14 @@ export default function HomeJoin() {
             <h2 id="join-heading" className={`${styles.heading} ${fontCombinations.section.main}`} data-join-reveal>Find your place<br /><span>with us</span></h2>
             <p className={`${styles.description} ${fontCombinations.content.body}`} data-join-reveal>We welcome you to the Alpha Kappa Psi, Nu Xi chapter&apos;s official website. We encourage you to explore our values, who our brothers are, and how you can get involved. Thank you for your interest in our fraternity.</p>
             <div className={styles.invitation} data-join-reveal>
-              <p className={fontCombinations.section.tertiary}>Rush with us this fall.</p>
-              <span className={fontCombinations.content.small}>{rushWeekLabel} · All majors welcome</span>
+              <p className={fontCombinations.section.tertiary}>{rush.headline}</p>
+              <span className={fontCombinations.content.small}>{rush.detail}</span>
             </div>
             <div className={styles.actions} data-join-reveal>
-              <a className={`${styles.primary} ${fontCombinations.interactive.primary}`} href={rushInterestFormUrl} target="_blank" rel="noopener noreferrer">Express interest<Arrow /></a>
-              <a className={`${styles.secondary} ${fontCombinations.interactive.primary}`} href={rushSiteUrl} target="_blank" rel="noopener noreferrer">Rush details & application<Arrow /></a>
+              {rush.interestFormUrl && (
+                <a className={`${styles.primary} ${fontCombinations.interactive.primary}`} href={rush.interestFormUrl} target="_blank" rel="noopener noreferrer">Express interest<Arrow /></a>
+              )}
+              <a className={`${styles.secondary} ${fontCombinations.interactive.primary}`} href={rush.recruitmentHref} target="_blank" rel="noopener noreferrer">{rush.detailsLabel}<Arrow /></a>
             </div>
           </div>
           <div className={styles.photoShell} data-join-photo>

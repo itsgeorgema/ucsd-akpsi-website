@@ -1,3 +1,5 @@
+import { aboutVideo } from "./rush";
+
 // Utility functions for reading images from public directories
 
 export interface GalleryImage {
@@ -143,7 +145,7 @@ export const getHomeImages = (): HomeImages => {
 // About page images from /public/about directory
 export const getAboutImages = (): AboutImages => {
   return {
-    backgroundVideo: "/about/fall26rushteaser.mp4",
+    backgroundVideo: aboutVideo,
     crest: "/about/crest.png",
     akpsiLogo: "/about/akpsiLogo.svg",
     groupPhoto1: "/about/groupAbout1.jpeg",

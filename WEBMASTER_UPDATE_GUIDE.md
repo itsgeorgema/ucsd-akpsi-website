@@ -217,51 +217,23 @@ If an image is broken, check these first:
 - The file extension matches exactly, such as `.jpg` vs `.jpeg` vs `.png`.
 - The Supabase value does not include extra spaces.
 
-## 7. Update Rush Contacts And Seasonal Text
+## 7. Set the rush status and term
 
-Each rush cycle, update the rush contact information shown in the footer.
-
-The rush contacts live in:
-
-```text
-src/components/Footer.tsx
-```
-
-Update the `rushInfo` object:
+Edit `src/utils/rush.ts` and redeploy. Change the quoted value on this line to switch presets.
 
 ```ts
-const rushInfo = {
-  year: "Spring '26",
-  email: "akpspringrush26@gmail.com",
-  contacts: [
-    { name: "Heather Jeon", phone: "(213) 999-3685", tel: "+12139993685" },
-    { name: "Hailey Kim", phone: "(714) 715-0072", tel: "+17147150072" },
-  ],
-};
+const status: RushStatus = "closed";
 ```
 
-Check:
+| Status | What visitors see |
+| --- | --- |
+| `"closed"` | A closed message and “Visit the rush website” link, with no interest form or contacts |
+| `"coming soon"` | The upcoming term, Express interest form, and Rush details link, with no application wording or contacts |
+| `"open"` | The term, week, interest form, rush website, and footer contacts |
 
-- `year` matches the current rush term.
-- `email` is the current rush email.
-- Contact names and display phone numbers are correct.
-- `tel` values use only the country code and digits, with no spaces or punctuation.
+Before choosing `"coming soon"`, set `season`, `interestFormUrl`, and `siteUrl`. Before choosing `"open"`, update `week` and `contacts`. Check both the displayed phone numbers and the `tel` values. Edit `presets` to customize the messages.
 
-Also update the home page rush season text in:
-
-```text
-src/utils/rush.ts
-```
-
-Look for:
-
-```ts
-export const rushSeason = "Fall 2026";
-```
-
-Update `rushSeason`, `rushWeekLabel`, `rushSiteUrl`, and `rushInterestFormUrl`
-to match the current recruitment cycle. The home page join section reads
-from this file.
+Recruitment links point to the rush website in every state. The About page plays `aboutVideo` in every state, so review that video when changing terms.
 
 The footer copyright year is currently generated automatically:
 
@@ -341,8 +313,7 @@ Before deploying:
 - All headshots were cropped and added to `public/brothers/`.
 - Every `image_path` matches a local image file.
 - Code references were updated to the new table names.
-- Rush contacts were updated in `src/components/Footer.tsx`.
-- Home page rush season text was updated in `src/app/page.tsx`.
+- Rush status, term, links, and contacts were reviewed in `src/utils/rush.ts`.
 - Gallery images and `src/utils/imageUtils.ts` were updated.
 - Local testing passes.
 - Changes are committed and pushed.

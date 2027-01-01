@@ -5,15 +5,7 @@ import { akpsiFonts, hierarchyWeights } from "../styles/fonts";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import Image from "next/image";
-
-const rushInfo = {
-  year: "Fall '26",
-  email: "akpfall2026@gmail.com",
-  chairs: [
-    { name: "Jacqueline He", phone: "(626) 454-0312", tel: "+16264540312" },
-    { name: "Belle Bao", phone: "(626) 390-3697", tel: "+16263903697" },
-  ],
-};
+import { rush } from "../utils/rush";
 
 const socialIcons = [
   {
@@ -85,7 +77,7 @@ export default function Footer() {
             <div className="space-y-3 md:space-y-3 flex flex-col items-center md:items-start">
               <div className="space-y-2 md:space-y-1 flex flex-col items-center md:items-start">
                 <a
-                  href="https://rush.akpsiatucsd.com/"
+                  href={rush.recruitmentHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`text-sm ${colors.text.inverse} opacity-70 hover:opacity-100 transition-opacity ${colors.footer.link} underline ${akpsiFonts.bodyFont}`}
@@ -115,41 +107,47 @@ export default function Footer() {
             <h3
               className={`text-3xl ${colors.text.inverse} ${akpsiFonts.sectionTitleFont} ${hierarchyWeights.footer} mb-6`}
             >
-              {rushInfo.year} Rush Contacts
+              {rush.contacts ? `${rush.season} Rush Contacts` : rush.headline}
             </h3>
-            <div className="space-y-3 md:space-y-3 flex flex-col items-center md:items-start">
-              <div className="space-y-2 md:space-y-1 flex flex-col items-center md:items-start">
-                {rushInfo.chairs.map((rushChair) => (
-                  <div
-                    key={rushChair.tel}
-                    className="flex flex-col md:flex-row items-center space-y-1 md:space-y-0 md:space-x-2"
-                  >
-                    <p
-                      className={`text-sm ${colors.text.inverse} opacity-60 ${akpsiFonts.bodyFont}`}
+            {rush.contacts ? (
+              <div className="space-y-3 md:space-y-3 flex flex-col items-center md:items-start">
+                <div className="space-y-2 md:space-y-1 flex flex-col items-center md:items-start">
+                  {rush.contacts.chairs.map((rushChair) => (
+                    <div
+                      key={rushChair.tel}
+                      className="flex flex-col md:flex-row items-center space-y-1 md:space-y-0 md:space-x-2"
                     >
-                      {rushChair.name}:
-                    </p>
-                    <a
-                      href={`tel:${rushChair.tel}`}
-                      className={`block text-sm ${colors.text.inverse} opacity-70 hover:opacity-100 transition-opacity ${colors.footer.link} ${akpsiFonts.bodyFont}`}
-                    >
-                      <u>{rushChair.phone}</u>
-                    </a>
-                  </div>
-                ))}
+                      <p
+                        className={`text-sm ${colors.text.inverse} opacity-60 ${akpsiFonts.bodyFont}`}
+                      >
+                        {rushChair.name}:
+                      </p>
+                      <a
+                        href={`tel:${rushChair.tel}`}
+                        className={`block text-sm ${colors.text.inverse} opacity-70 hover:opacity-100 transition-opacity ${colors.footer.link} ${akpsiFonts.bodyFont}`}
+                      >
+                        <u>{rushChair.phone}</u>
+                      </a>
+                    </div>
+                  ))}
 
-                <p
-                  className={`text-sm ${colors.text.inverse} ${akpsiFonts.bodyFont}`}
-                >
-                  <a
-                    href={`mailto:${rushInfo.email}`}
-                    className={`text-sm ${colors.text.inverse} opacity-70 hover:opacity-100 transition-opacity ${colors.footer.link} ${akpsiFonts.bodyFont}`}
+                  <p
+                    className={`text-sm ${colors.text.inverse} ${akpsiFonts.bodyFont}`}
                   >
-                    <u>{rushInfo.email}</u>
-                  </a>
-                </p>
+                    <a
+                      href={`mailto:${rush.contacts.email}`}
+                      className={`text-sm ${colors.text.inverse} opacity-70 hover:opacity-100 transition-opacity ${colors.footer.link} ${akpsiFonts.bodyFont}`}
+                    >
+                      <u>{rush.contacts.email}</u>
+                    </a>
+                  </p>
+                </div>
               </div>
-            </div>
+            ) : (
+              <p className={`text-sm ${colors.text.inverse} opacity-70 ${akpsiFonts.bodyFont}`}>
+                {rush.detail}
+              </p>
+            )}
           </div>
         </div>
 

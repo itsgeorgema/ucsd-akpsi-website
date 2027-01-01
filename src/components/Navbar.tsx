@@ -7,6 +7,7 @@ import { colors } from "../styles/colors";
 import { fontCombinations, hierarchyWeights } from "../styles/fonts";
 import { useAuth } from "../contexts/AuthContext";
 import Image from "next/image";
+import { rush } from "../utils/rush";
 
 type NavSubItem = {
   href: string;
@@ -39,7 +40,7 @@ export default function Navbar() {
       ],
     },
     { href: "/gallery", label: "GALLERY" },
-    { href: "https://rush.akpsiatucsd.com/", label: "RECRUITMENT" },
+    { href: rush.recruitmentHref, label: "RECRUITMENT" },
     { href: "/contact", label: "CONTACT" },
   ];
 
